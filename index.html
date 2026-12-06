@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160d2b">
+  <title>Sana Birkaç Sorum Var 💜</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0d0918;--panel:#19122a;--panel2:#211735;--line:#3b2b56;--text:#f8f3ff;--muted:#b9abc9;--pink:#f0a6d7;--purple:#a78bfa;--good:#9ee6bf}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#35204e 0,transparent 42%),radial-gradient(ellipse at 100% 80%,#291640 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:22px 14px}
+    .wrap{width:min(720px,100%);margin:0 auto}
+    .card{background:linear-gradient(160deg,rgba(35,25,54,.97),rgba(20,14,34,.98));border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,34px);box-shadow:0 22px 70px #0007}
+    .brand{text-align:center;margin-bottom:22px}
+    .heart{font-size:34px;filter:drop-shadow(0 5px 18px #d77acb55)}
+    h1{font-size:clamp(27px,6vw,38px);line-height:1.15;margin:8px 0 10px;letter-spacing:-.7px}
+    h2{font-size:22px;margin:0 0 12px}
+    p{color:var(--muted);margin:8px 0 18px}
+    .field{margin:17px 0}
+    label{display:block;font-weight:650;margin-bottom:8px}
+    input,textarea{width:100%;border:1px solid #51416b;background:#100b1c;color:var(--text);border-radius:13px;padding:14px 15px;font:inherit;outline:none}
+    input:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #f0a6d722}
+    textarea{min-height:112px;resize:vertical}
+    button{border:0;border-radius:14px;padding:14px 18px;font:inherit;font-weight:750;cursor:pointer;color:#1c102b;background:linear-gradient(100deg,#f3b1dc,#bca5ff);box-shadow:0 8px 24px #a78bfa2b}
+    button:disabled{opacity:.55;cursor:wait}
+    .secondary{background:#2b2040;color:var(--text);border:1px solid #51416b;box-shadow:none}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+    .actions button{flex:1}
+    .notice{border:1px solid #72558d;background:#241936;border-radius:16px;padding:17px;margin:20px 0}
+    .notice strong{color:#f7d7ee}
+    .small{font-size:13px;color:var(--muted)}
+    .question{border:1px solid #3e3054;background:#171125;border-radius:16px;padding:16px;margin:14px 0}
+    .qnum{color:var(--pink);font-size:13px;font-weight:800;letter-spacing:.6px}
+    .qtitle{font-weight:700;margin:4px 0 12px}
+    .status{margin-top:16px;padding:13px;border-radius:13px;background:#172a25;color:var(--good);border:1px solid #315b4a}
+    .hidden{display:none!important}
+    .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+    .pill{font-size:12px;color:#e7d7ff;border:1px solid #584675;padding:5px 10px;border-radius:99px}
+    .response{border:1px solid #4a3a61;border-radius:15px;padding:16px;margin:14px 0;background:#120d20}
+    .response h3{margin:0 0 4px;font-size:18px}
+    .answer{white-space:pre-wrap;color:#e7dff0;margin:6px 0 13px}
+    .divider{height:1px;background:#3b2b56;margin:12px 0}
+    a{color:#e8c4f0}
+    @media(max-width:480px){body{padding:12px 9px}.card{border-radius:19px}.actions{flex-direction:column}.actions button{width:100%}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <main class="card" id="publicApp">
+    <section id="intro">
+      <div class="brand"><div class="heart">💜</div><h1>Sana Birkaç Sorum Var</h1><p>Başlamadan önce seni tanıyalım.</p></div>
+      <div class="field"><label for="firstName">Adın</label><input id="firstName" maxlength="60" autocomplete="given-name" placeholder="Adını yaz..."></div>
+      <div class="field"><label for="lastName">Soyadın</label><input id="lastName" maxlength="60" autocomplete="family-name" placeholder="Soyadını yaz..."></div>
+      <div class="actions"><button id="beginBtn">Başla 💜</button></div>
+      <p class="small">Devam ederek yanıtlarının form sahibi tarafından görüntülenebileceğini kabul etmiş olursun.</p>
+    </section>
+
+    <section id="privacy" class="hidden">
+      <div class="brand"><div class="heart">🔒</div><h1>Küçük bir bilgilendirme</h1></div>
+      <div class="notice"><strong>Cevaplar gizlidir.</strong><p style="margin:12px 0 0;color:#f5d9ef">Not: Rahat olabilirsin. ❤️</p></div>
+      <div class="actions"><button id="toQuestions">Devam et</button><button class="secondary" id="backToIntro">Geri</button></div>
+    </section>
+
+    <section id="questions" class="hidden">
+      <div class="topline"><span class="pill">10 açık uçlu soru</span><span class="small">İstediğini boş bırakabilirsin</span></div>
+      <div class="brand"><h1>Sorular 💭</h1><p>Aklından geçenleri rahatça yazabilirsin.</p></div>
+      <div id="questionList"></div>
+      <div class="actions"><button id="submitBtn">Tamamla 💜</button></div>
+      <p class="small">Gönder butonuna bastığında adın, soyadın ve yanıtların form sahibine iletilir.</p>
+    </section>
+
+    <section id="done" class="hidden">
+      <div class="brand"><div class="heart">💌</div><h1>Cevaplar Emir'e gönderildi</h1><p>Zaman ayırıp cevapladığın için teşekkürler. 💜</p></div>
+    </section>
+  </main>
+
+  <main class="card hidden" id="adminApp">
+    <div class="brand"><div class="heart">🔐</div><h1>Emir'in Yönetici Paneli</h1><p>Yanıtları görüntülemek için yönetici hesabınla giriş yap.</p></div>
+    <section id="loginSection">
+      <div class="field"><label for="adminEmail">E-posta</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Yönetici e-postası"></div>
+      <div class="field"><label for="adminPassword">Şifre</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Şifren"></div>
+      <div class="actions"><button id="loginBtn">Giriş yap</button></div>
+      <div id="loginStatus" class="small" role="status"></div>
+    </section>
+    <section id="resultsSection" class="hidden">
+      <div class="topline"><span class="pill">Gelen yanıtlar</span><button class="secondary" id="logoutBtn" style="padding:8px 12px">Çıkış yap</button></div>
+      <div class="actions" style="margin-top:0"><button class="secondary" id="refreshBtn">Yanıtları yenile</button></div>
+      <div id="results"></div>
+    </section>
+  </main>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+  import { getFirestore, collection, addDoc, serverTimestamp, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAi9UVbDUvFaBOsSD_aVkUBDB97yyvqiC4",
+    authDomain: "soru-cevap-42837.firebaseapp.com",
+    projectId: "soru-cevap-42837",
+    storageBucket: "soru-cevap-42837.firebasestorage.app",
+    messagingSenderId: "272165200203",
+    appId: "1:272165200203:web:87ed9ee2713ebfd06e88ce",
+    measurementId: "G-B2M2WEJR9G"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const questions = [
+    "Sence eskisi gibi konuşuyor muyuz? Değiştiysek neden?",
+    "Benimle konuşurken kendini nasıl hissediyorsun?",
+    "Son zamanlarda benimle daha az konuşmanın bir sebebi var mı?",
+    "Sana karşı yanlış yaptığım bir şey oldu mu?",
+    "Benim hakkımda düşündüğün ama söylemediğin bir şey var mı?",
+    "Sence arkadaşlığımız nasıl ilerliyor?",
+    "Benimle konuşmayı özlediğin oluyor mu?",
+    "Benden rahatsız olduğun bir davranışım var mı?",
+    "Benimle ilgili değiştirmemi istediğin bir şey var mı?",
+    "Bana söylemek isteyip de söyleyemediğin bir şey var mı?"
+  ];
+
+  const $ = id => document.getElementById(id);
+  const isAdmin = new URLSearchParams(location.search).get("admin") === "1";
+  $("publicApp").classList.toggle("hidden", isAdmin);
+  $("adminApp").classList.toggle("hidden", !isAdmin);
+
+  function showPublic(section) {
+    ["intro","privacy","questions","done"].forEach(id => $(id).classList.toggle("hidden", id !== section));
+  }
+
+  $("questionList").innerHTML = questions.map((q,i) => `
+    <div class="question">
+      <div class="qnum">SORU ${i+1} / 10</div>
+      <div class="qtitle">${q}</div>
+      <textarea id="answer${i}" maxlength="3000" placeholder="Cevabını buraya yaz..."></textarea>
+    </div>`).join("");
+
+  $("beginBtn").addEventListener("click", () => {
+    if (!$("firstName").value.trim() || !$("lastName").value.trim()) {
+      alert("Lütfen adını ve soyadını yaz.");
+      return;
+    }
+    showPublic("privacy");
+  });
+  $("backToIntro").addEventListener("click", () => showPublic("intro"));
+  $("toQuestions").addEventListener("click", () => showPublic("questions"));
+
+  $("submitBtn").addEventListener("click", async () => {
+    const firstName = $("firstName").value.trim();
+    const lastName = $("lastName").value.trim();
+    if (!firstName || !lastName) { showPublic("intro"); return; }
+    const answers = {};
+    questions.forEach((q,i) => answers["q"+(i+1)] = $("answer"+i).value.trim());
+    const btn = $("submitBtn");
+    btn.disabled = true;
+    btn.textContent = "Gönderiliyor...";
+    try {
+      await addDoc(collection(db, "responses"), {
+        firstName,
+        lastName,
+        answers,
+        createdAt: serverTimestamp()
+      });
+      showPublic("done");
+    } catch (err) {
+      console.error(err);
+      alert("Cevaplar gönderilemedi. İnternet bağlantısını ve Firestore güvenlik kurallarını kontrol et.");
+      btn.disabled = false;
+      btn.textContent = "Tamamla 💜";
+    }
+  });
+
+  $("loginBtn").addEventListener("click", async () => {
+    $("loginStatus").textContent = "Giriş yapılıyor...";
+    try {
+      await signInWithEmailAndPassword(auth, $("adminEmail").value.trim(), $("adminPassword").value);
+      $("loginStatus").textContent = "";
+    } catch (err) {
+      $("loginStatus").textContent = "Giriş başarısız. E-posta ve şifreni kontrol et.";
+    }
+  });
+
+  async function loadResponses() {
+    const results = $("results");
+    results.textContent = "Yanıtlar yükleniyor...";
+    try {
+      const snap = await getDocs(query(collection(db,"responses"), orderBy("createdAt","desc")));
+      if (snap.empty) { results.textContent = "Henüz yanıt gelmedi."; return; }
+      results.innerHTML = "";
+      snap.forEach(docSnap => {
+        const data = docSnap.data();
+        const article = document.createElement("article");
+        article.className = "response";
+        const heading = document.createElement("h3");
+        heading.textContent = `${data.firstName || ""} ${data.lastName || ""}`.trim();
+        const date = document.createElement("div");
+        date.className = "small";
+        date.textContent = data.createdAt?.toDate ? data.createdAt.toDate().toLocaleString("tr-TR") : "Tarih kaydediliyor";
+        article.append(heading,date);
+        questions.forEach((q,i) => {
+          const divider = document.createElement("div"); divider.className = "divider";
+          const title = document.createElement("strong"); title.textContent = `${i+1}. ${q}`;
+          const answer = document.createElement("div"); answer.className = "answer";
+          answer.textContent = data.answers?.["q"+(i+1)] || "(Boş bırakılmış)";
+          article.append(divider,title,answer);
+        });
+        results.append(article);
+      });
+    } catch (err) {
+      console.error(err);
+      results.textContent = "Yanıtlar yüklenemedi. Firestore Rules ve yönetici UID ayarını kontrol et.";
+    }
+  }
+
+  $("refreshBtn").addEventListener("click", loadResponses);
+  $("logoutBtn").addEventListener("click", () => signOut(auth));
+  onAuthStateChanged(auth, user => {
+    if (!isAdmin) return;
+    const loggedIn = !!user;
+    $("loginSection").classList.toggle("hidden", loggedIn);
+    $("resultsSection").classList.toggle("hidden", !loggedIn);
+    if (loggedIn) loadResponses();
+  });
+</script>
+</body>
+</html>
